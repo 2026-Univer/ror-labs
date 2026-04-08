@@ -1,0 +1,10 @@
+<h1>Статистика по видах</h1>
+
+<table>
+  <% @stats.each do |species, count| %>
+    <tr>
+      <td><%= species.humanize %></td>
+      <td><%= count %></td>
+    </tr>
+  <% end %>
+</table>

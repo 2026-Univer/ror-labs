@@ -1,0 +1,36 @@
+<div id="<%= dom_id pet %>">
+  <p>
+    <strong>Name:</strong>
+    <%= pet.name %>
+  </p>
+
+  <p>
+    <strong>Species:</strong>
+    <%= pet.species %>
+  </p>
+
+  <p>
+    <strong>Birth date:</strong>
+    <%= pet.birth_date %>
+  </p>
+
+  <p>
+    <strong>Weight:</strong>
+    <%= pet.weight %>
+  </p>
+
+  <p>
+    <strong>Symptoms:</strong>
+    <%= pet.symptoms&.join(", ") %>
+  </p>
+
+  <p>
+    <strong>Last visit:</strong>
+    <%= pet.last_visit %>
+  </p>
+
+  <p>
+    <strong>Vaccines:</strong>
+    <%= pet.vaccines&.join(", ") %>
+  </p>
+</div>
