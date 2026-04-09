@@ -1,5 +1,10 @@
 // Configure your import map in config/importmap.rb. Read more: https://github.com/rails/importmap-rails
 import "@hotwired/turbo-rails"
-import "popper"
-import "bootstrap"
 import "controllers"
+
+import * as bootstrap from "bootstrap"
+
+document.addEventListener("turbo:load", () => {
+    const el = document.querySelector("#pet_vaccines")
+    if (el) new TomSelect(el, { plugins: ["remove_button"] })
+})

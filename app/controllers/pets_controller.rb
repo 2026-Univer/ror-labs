@@ -47,6 +47,14 @@ class PetsController < ApplicationController
 
   def statistics
     @stats = Pet.group(:species).count
+    @visits_by_day = Pet.where.not(last_visit: nil)
+                        .group(:last_visit)
+                        .count
+                        .group_by { |date, _| date.strftime("%Y-%m") }
+                        .transform_values { |entries| entries.sort.to_h }
+                        .sort
+                        .to_h
+    @vaccines_stats = Pet.all.flat_map(&:vaccines).compact.tally.sort_by { |_, v| -v }.to_h
   end
 
   private

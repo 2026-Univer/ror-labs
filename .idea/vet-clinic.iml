@@ -50,7 +50,6 @@
     <orderEntry type="library" scope="PROVIDED" name="bootstrap (v5.3.8, ruby-3.4.3-p32) [gem]" level="application" />
     <orderEntry type="library" scope="PROVIDED" name="brakeman (v8.0.4, ruby-3.4.3-p32) [gem]" level="application" />
     <orderEntry type="library" scope="PROVIDED" name="builder (v3.3.0, ruby-3.4.3-p32) [gem]" level="application" />
-    <orderEntry type="library" scope="PROVIDED" name="bundler (v2.6.8, ruby-3.4.3-p32) [gem]" level="application" />
     <orderEntry type="library" scope="PROVIDED" name="capybara (v3.40.0, ruby-3.4.3-p32) [gem]" level="application" />
     <orderEntry type="library" scope="PROVIDED" name="concurrent-ruby (v1.3.6, ruby-3.4.3-p32) [gem]" level="application" />
     <orderEntry type="library" scope="PROVIDED" name="connection_pool (v3.0.2, ruby-3.4.3-p32) [gem]" level="application" />
@@ -86,11 +85,9 @@
     <orderEntry type="library" scope="PROVIDED" name="minitest (v6.0.2, ruby-3.4.3-p32) [gem]" level="application" />
     <orderEntry type="library" scope="PROVIDED" name="msgpack (v1.8.0, ruby-3.4.3-p32) [gem]" level="application" />
     <orderEntry type="library" scope="PROVIDED" name="net-imap (v0.6.3, ruby-3.4.3-p32) [gem]" level="application" />
-    <orderEntry type="library" scope="PROVIDED" name="net-pop (v0.1.2, ruby-3.4.3-p32) [gem]" level="application" />
     <orderEntry type="library" scope="PROVIDED" name="net-protocol (v0.2.2, ruby-3.4.3-p32) [gem]" level="application" />
     <orderEntry type="library" scope="PROVIDED" name="net-scp (v4.1.0, ruby-3.4.3-p32) [gem]" level="application" />
     <orderEntry type="library" scope="PROVIDED" name="net-sftp (v4.0.0, ruby-3.4.3-p32) [gem]" level="application" />
-    <orderEntry type="library" scope="PROVIDED" name="net-smtp (v0.5.1, ruby-3.4.3-p32) [gem]" level="application" />
     <orderEntry type="library" scope="PROVIDED" name="net-ssh (v7.3.2, ruby-3.4.3-p32) [gem]" level="application" />
     <orderEntry type="library" scope="PROVIDED" name="nio4r (v2.7.5, ruby-3.4.3-p32) [gem]" level="application" />
     <orderEntry type="library" scope="PROVIDED" name="nokogiri (v1.19.2, ruby-3.4.3-p32) [gem]" level="application" />
@@ -107,7 +104,6 @@
     <orderEntry type="library" scope="PROVIDED" name="public_suffix (v7.0.5, ruby-3.4.3-p32) [gem]" level="application" />
     <orderEntry type="library" scope="PROVIDED" name="puma (v7.2.0, ruby-3.4.3-p32) [gem]" level="application" />
     <orderEntry type="library" scope="PROVIDED" name="raabro (v1.4.0, ruby-3.4.3-p32) [gem]" level="application" />
-    <orderEntry type="library" scope="PROVIDED" name="racc (v1.8.1, ruby-3.4.3-p32) [gem]" level="application" />
     <orderEntry type="library" scope="PROVIDED" name="rack (v3.2.5, ruby-3.4.3-p32) [gem]" level="application" />
     <orderEntry type="library" scope="PROVIDED" name="rack-session (v2.1.1, ruby-3.4.3-p32) [gem]" level="application" />
     <orderEntry type="library" scope="PROVIDED" name="rack-test (v2.2.0, ruby-3.4.3-p32) [gem]" level="application" />

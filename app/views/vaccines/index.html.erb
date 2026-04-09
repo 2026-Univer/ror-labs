@@ -1,16 +1,33 @@
-<p style="color: green"><%= notice %></p>
+<% if notice %>
+  <p class="alert alert-success"><%= notice %></p>
+<% end %>
 
 <% content_for :title, "Vaccines" %>
 
-<h1>Vaccines</h1>
-
-<div id="vaccines">
-  <% @vaccines.each do |vaccine| %>
-    <%= render vaccine %>
-    <p>
-      <%= link_to "Show this vaccine", vaccine %>
-    </p>
+<div class="d-flex justify-content-between align-items-center mb-4">
+  <h1>Vaccines</h1>
+  <%= link_to new_vaccine_path,
+              class: "btn btn-primary rounded-circle",
+              data: { "bs-toggle": "tooltip", "bs-placement": "left", "bs-title": "Create new vaccine" } do %>
+    +
   <% end %>
 </div>
 
-<%= link_to "New vaccine", new_vaccine_path %>
+<div title="kkkk" > Text</div>
+
+<div class="row row-cols-1 row-cols-md-3 g-4 mb-4">
+  <% @vaccines.each do |vaccine| %>
+    <div class="col">
+      <div class="card h-100">
+        <div class="card-body">
+          <%= render vaccine %>
+        </div>
+        <div class="card-footer">
+          <%= link_to "Manage this vaccine", vaccine, class: "btn btn-outline-primary btn-sm" %>
+        </div>
+      </div>
+    </div>
+  <% end %>
+</div>
+
+<%= link_to "New vaccine", new_vaccine_path, class: "btn btn-primary" %>
