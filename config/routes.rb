@@ -1,10 +1,20 @@
 Rails.application.routes.draw do
-  resources :vaccines
-  resources :pets do
-    collection do
-      get :statistics
+  namespace :admin do
+    resources :vaccines
+    resources :pets do
+      collection do
+        get :statistics
+      end
     end
+    root "dashboard#index"
   end
+
+  # resources :vaccines
+  # resources :pets do
+  #   collection do
+  #     get :statistics
+  #   end
+  # end
 
   root "pets#index"
   # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html

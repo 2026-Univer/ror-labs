@@ -1,4 +1,4 @@
-class VaccinesController < ApplicationController
+class Admin::VaccinesController < Admin::BaseController
   before_action :set_vaccine, only: %i[ show edit update destroy ]
 
   # GET /vaccines or /vaccines.json
@@ -25,8 +25,8 @@ class VaccinesController < ApplicationController
 
     respond_to do |format|
       if @vaccine.save
-        format.html { redirect_to @vaccine, notice: "Vaccine was successfully created." }
-        format.json { render :show, status: :created, location: @vaccine }
+        format.html { redirect_to [:admin, @vaccine], notice: "Vaccine was successfully created." }
+        format.json { render :show, status: :created, location: [:admin, @vaccine] }
       else
         format.html { render :new, status: :unprocessable_entity }
         format.json { render json: @vaccine.errors, status: :unprocessable_entity }
@@ -38,8 +38,8 @@ class VaccinesController < ApplicationController
   def update
     respond_to do |format|
       if @vaccine.update(vaccine_params)
-        format.html { redirect_to @vaccine, notice: "Vaccine was successfully updated.", status: :see_other }
-        format.json { render :show, status: :ok, location: @vaccine }
+        format.html { redirect_to [:admin, @vaccine], notice: "Vaccine was successfully updated.", status: :see_other }
+        format.json { render :show, status: :ok, location: [:admin, @vaccine] }
       else
         format.html { render :edit, status: :unprocessable_entity }
         format.json { render json: @vaccine.errors, status: :unprocessable_entity }
@@ -52,7 +52,7 @@ class VaccinesController < ApplicationController
     @vaccine.destroy!
 
     respond_to do |format|
-      format.html { redirect_to vaccines_path, notice: "Vaccine was successfully destroyed.", status: :see_other }
+      format.html { redirect_to admin_vaccines_path, notice: "Vaccine was successfully destroyed.", status: :see_other }
       format.json { head :no_content }
     end
   end

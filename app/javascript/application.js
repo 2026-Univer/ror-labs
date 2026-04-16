@@ -6,5 +6,8 @@ import * as bootstrap from "bootstrap"
 
 document.addEventListener("turbo:load", () => {
     const el = document.querySelector("#pet_vaccines")
-    if (el) new TomSelect(el, { plugins: ["remove_button"] })
+    if (el) new TomSelect(el, {
+        plugins: ["remove_button"]
+    })
 })
+

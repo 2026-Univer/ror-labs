@@ -7,8 +7,8 @@
 
 <div class="d-flex justify-content-between align-items-center mb-4">
   <h1>Pets</h1>
-  <%= link_to "Статистика", statistics_pets_path, class: "btn btn-outline-info" %>
-  <%= link_to new_pet_path,
+  <%#= link_to "Статистика", statistics_admin_pets_path, class: "btn btn-outline-info" %>
+  <%= link_to new_admin_pet_path,
               class: "btn btn-primary rounded-circle",
               data: { "bs-toggle": "tooltip", "bs-placement": "left", "bs-title": "Create new pet" } do %>
     +
@@ -20,12 +20,15 @@
     <div class="col">
       <div class="card h-100">
         <div class="card-body">
-          <h5 class="card-title"><%= pet.name %></h5>
+          <h5 class="card-title">
+            <%= pet.name %>
+            <%= birthday_badge(pet) %>
+          </h5>
           <p class="card-text mb-1"><strong>Species:</strong> <%= pet.species %></p>
           <p class="card-text"><strong>Last visit:</strong> <%= pet.last_visit %></p>
         </div>
         <div class="card-footer">
-          <%= link_to "Manage this pet", pet, class: "btn btn-outline-primary btn-sm" %>
+          <%= link_to "Manage this pet", [:admin, pet], class: "btn btn-outline-primary btn-sm" %>
         </div>
       </div>
     </div>

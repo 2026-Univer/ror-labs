@@ -1,4 +1,4 @@
-class PetsController < ApplicationController
+class Admin::PetsController < Admin::BaseController
   before_action :set_pet, only: %i[ show edit update destroy ]
   before_action :set_vaccine_options, only: [:new, :edit, :create, :update]
 
@@ -25,7 +25,7 @@ class PetsController < ApplicationController
     @pet = Pet.new(pet_params)
 
     if @pet.save
-      redirect_to @pet, notice: "Pet was successfully created."
+      redirect_to [:admin, @pet], notice: "Pet was successfully created."
     else
       render :new, status: :unprocessable_entity
     end
@@ -33,7 +33,7 @@ class PetsController < ApplicationController
 
   def update
     if @pet.update(pet_params)
-      redirect_to @pet, notice: "Pet was successfully updated.", status: :see_other
+      redirect_to [:admin, @pet], notice: "Pet was successfully updated.", status: :see_other
     else
       render :edit, status: :unprocessable_entity
     end

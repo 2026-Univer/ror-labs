@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Admin Panel</title>
+  <%= csrf_meta_tags %>
+  <%= stylesheet_link_tag :app, "data-turbo-track": "reload" %>
+  <link href="https://cdn.jsdelivr.net/npm/tom-select@2.3.1/dist/css/tom-select.bootstrap5.min.css" rel="stylesheet">
+  <%= javascript_importmap_tags %>
+</head>
+<body>
+<nav class="navbar navbar-dark bg-dark mb-4">
+  <div class="container">
+    <span class="navbar-brand">Admin Panel</span>
+  </div>
+</nav>
+
+<div class="container">
+  <ul class="nav nav-tabs mb-4">
+    <li class="nav-item">
+      <%= link_to "Pets", admin_pets_path,
+                  class: "nav-link #{controller_name == 'pets' ? 'active' : ''}" %>
+    </li>
+    <li class="nav-item">
+      <%= link_to "Vaccines", admin_vaccines_path,
+                  class: "nav-link #{controller_name == 'vaccines' ? 'active' : ''}" %>
+    </li>
+  </ul>
+  <% if controller_name == 'pets' %>
+    <ul class="nav nav-pills mb-3 ms-2">
+      <li class="nav-item">
+        <%= link_to "All", admin_pets_path,
+                    class: "nav-link btn-sm #{action_name == 'index' ? 'active' : ''}" %>
+      </li>
+      <li class="nav-item">
+        <%= link_to "Statistics", statistics_admin_pets_path,
+                    class: "nav-link btn-sm #{action_name == 'statistics' ? 'active' : ''}" %>
+      </li>
+    </ul>
+  <% end %>
+
+  <% if notice %>
+    <div class="alert alert-success alert-dismissible fade show">
+      <%= notice %>
+      <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+  <% end %>
+
+  <% if alert %>
+    <div class="alert alert-danger alert-dismissible fade show">
+      <%= alert %>
+      <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+  <% end %>
+
+  <%= yield %>
+</div>
+<%= javascript_include_tag "tom-select.min", "data-turbo-track": "reload" %>
+</body>
+</html>
