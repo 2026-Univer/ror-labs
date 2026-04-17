@@ -17,12 +17,12 @@
 
   <div class="mb-3">
     <%= form.label :species, class: "form-label" %>
-    <%= form.select :species, Pet.species.keys.map { |s| [s.humanize, s] }, {}, { class: "form-select" } %>
+    <%= form.select :species, Pet.species.keys.map { |s| [s.humanize, s] }.sort_by { |label, _| label }, {}, { class: "form-select" } %>
   </div>
 
   <div class="mb-3">
     <%= form.label :birth_date, class: "form-label" %>
-    <%= form.date_field :birth_date, class: "form-control" %>
+    <%= form.date_field :birth_date, class: "form-control", max: Date.today %>
   </div>
 
   <div class="mb-3">
@@ -37,7 +37,7 @@
 
   <div class="mb-3">
     <%= form.label :last_visit, class: "form-label" %>
-    <%= form.date_field :last_visit, class: "form-control" %>
+    <%= form.date_field :last_visit, class: "form-control", max: Date.today %>
   </div>
 
   <div class="mb-3">

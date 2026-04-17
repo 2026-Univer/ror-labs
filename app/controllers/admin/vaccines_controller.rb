@@ -3,7 +3,7 @@ class Admin::VaccinesController < Admin::BaseController
 
   # GET /vaccines or /vaccines.json
   def index
-    @vaccines = Vaccine.all
+    @vaccines = Vaccine.order(:name)
   end
 
   # GET /vaccines/1 or /vaccines/1.json
@@ -65,6 +65,6 @@ class Admin::VaccinesController < Admin::BaseController
 
     # Only allow a list of trusted parameters through.
     def vaccine_params
-      params.expect(vaccine: [ :name, :description ])
+      params.expect(vaccine: [ :name, :description, :duration_months ])
     end
 end

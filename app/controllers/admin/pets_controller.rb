@@ -71,6 +71,6 @@ class Admin::PetsController < Admin::BaseController
   end
 
   def set_vaccine_options
-    @vaccine_options = Vaccine.pluck(:name)
+    @vaccine_options = Vaccine.order(:name).pluck(:name)
   end
 end

@@ -11,6 +11,7 @@
   <% end %>
 
   <%= form_field form, :name %>
+  <%= form_field form, :duration_months, type: :number_field, min: 1 %>
   <%= form_field form, :description, type: :textarea %>
 
   <div>
